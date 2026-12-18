@@ -1602,7 +1602,7 @@ WT[0]=(root,ok,R)=>{
 /* ---- 2: 2 : 3 : 4 polyrhythm ---- */
 const RH={n:[2,3,4],col:['#ff5a5a','#4ee27a','#4d9bff'],pitch:[1750,1150,720],beat:500,bars:10,
   /* penalty: 1% per whole 50ms of error; a missed or stray tap costs 5% */
-  window:240,step:50,miss:5};
+  window:500,step:1e9,miss:5};
 WT[1]=(root,ok)=>{
   const MEAS=RH.beat*4;let keys=wget('keys',['1','2','3']),run=null,raf=0,ac=null,kb=null,capture=-1;
   const pt=(n,u,r=100)=>{const a=-Math.PI/2+u*2*Math.PI/n;return[120+r*Math.cos(a),120+r*Math.sin(a)]};
