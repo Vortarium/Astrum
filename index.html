@@ -2424,7 +2424,7 @@ EP[3]=(root,ok,ov)=>{const L=life();let att=null;const tm=L.mk('e-time',ov);
 /* ---- earth 5: the cups ---- */
 const BALLS=['#4da3ff','#4fe08a','#ffd24a','#b17dff','#ff9a3d','#f4f8ff'];
 EP[4]=(root,ok)=>{const L=life();let round=0;
- const CFG=[{n:5,sh:18,iv:300,all:false},{n:5,sh:18,iv:250,all:true},{n:7,sh:36,iv:200,all:true}];
+ const CFG=[{n:5,sh:18,iv:300,all:false},{n:5,sh:18,iv:250,all:true},{n:7,sh:36,iv:250,all:true}];
  async function play(){const cfg=CFG[round],n=cfg.n;root.innerHTML='';
   const st=L.mk('e-cups',root),W=()=>st.clientWidth,slotX=s=>(s+.5)*W()/n,cw=Math.min(104,W()/(n+.6)*.92);
   st.style.setProperty('--cw',cw+'px');
