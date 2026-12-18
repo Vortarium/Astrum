@@ -1625,6 +1625,7 @@ WT[1]=(root,ok)=>{
     const lat=(ac.outputLatency||ac.baseLatency||0)*1000,t0=performance.now()+700+MEAS,at=ms=>ac.currentTime+Math.max(0,ms-performance.now())/1000;
     /* demonstration lap: the dots circle once while the eight beats are counted; after that it is silent */
     RH.n.forEach((n,i)=>{for(let k=0;k<n;k++)wood(RH.pitch[i],at(t0-MEAS+k*MEAS/n),.45)});
+    for(let k=0;k<RH.bars*MEAS/RH.beat;k++)wood(2600,at(t0+k*RH.beat),k%(MEAS/RH.beat)?.18:.3); /* metronome tick every beat during play */
     const beats=[];RH.n.forEach((n,i)=>{for(let k=0;k<n*RH.bars;k++)beats.push({i,t:t0+lat+k*MEAS/n,used:false})});
     run={t0,beats,score:100};play.style.display='none';dots.forEach(d=>d.style.visibility='visible');raf=requestAnimationFrame(loop)}
   function stop(msg){run=null;cancelAnimationFrame(raf);play.style.display='';cnt.textContent='';info.textContent=msg;dots.forEach(d=>{d.setAttribute('cx',120);d.setAttribute('cy',20);d.style.visibility='visible'});
