@@ -332,10 +332,10 @@ body.vms #game{opacity:.16}
 .key .vort-script,.key .vort-sentence{justify-content:center;align-items:center}.key.hit{background:var(--c)}.key svg{max-height:56px;width:auto;overflow:visible;fill:none;stroke:currentColor}
 .kb{position:absolute;inset:0;background:rgba(2,6,18,.93);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;z-index:3}
 /* 5 sudoku */
-.su{display:grid;grid-template-columns:repeat(16,1fr);width:min(96vw,calc(100vh - 220px));aspect-ratio:1;border:2px solid #9cc4ff}
+.su{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(16,minmax(0,1fr));width:min(96vw,calc(100vh - 220px));aspect-ratio:1;border:2px solid #9cc4ff}
 .su button{border:0;border-right:1px solid rgba(160,190,255,.22);border-bottom:1px solid rgba(160,190,255,.22);background:rgba(12,22,50,.8);color:#9fe0ff;font:600 clamp(.5rem,1.7vh,1.05rem) AstrumSans,system-ui,sans-serif;min-width:0;min-height:0;padding:0;overflow:hidden;cursor:pointer}
 .su button:nth-child(4n){border-right:2px solid #9cc4ff}.su button.bb{border-bottom:2px solid #9cc4ff}
-.su button.fix{color:#fff;background:rgba(40,66,120,.9)}.su button.sel{background:#2b66b8}.su button.bad{color:#ff7b7b}.su button small{font-size:.5em;color:#7f96c4;line-height:1;display:block;word-break:break-all}
+.su button.fix{color:#fff;background:rgba(40,66,120,.9)}.su button.sel{background:#2b66b8}.su button.bad{color:#ff7b7b}.su button small{font-size:.55em;color:#7f96c4;line-height:1;display:block;word-break:normal}
 .su+.wrow .wbtn{padding:5px 8px;min-width:32px}
 
 .wbtn,.erow button,#go,.vax button,.vlay button,.pad button{font-family:var(--ui)!important;font-weight:400!important;letter-spacing:.16em;text-transform:uppercase;border-radius:999px;border:1px solid rgba(190,215,255,.28);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.35);transition:all .35s ease}
@@ -349,7 +349,7 @@ body.vms #game{opacity:.16}
 .key{border-radius:22px;border-width:1px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));box-shadow:0 0 24px color-mix(in srgb,var(--c) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
 .key.hit{background:color-mix(in srgb,var(--c) 75%,transparent)}
 .su{border:1px solid rgba(190,215,255,.5);border-radius:14px;overflow:hidden;box-shadow:0 0 50px rgba(80,140,255,.18)}
-.su button{font-family:var(--ui);font-weight:300;background:rgba(255,255,255,.025);border-color:rgba(190,215,255,.12);transition:background .2s}
+.su button{font-family:system-ui,sans-serif!important;font-weight:500;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(255,255,255,.025);border-color:rgba(190,215,255,.12);transition:background .2s}
 .su button:hover{background:rgba(140,190,255,.14)}.su button.fix{background:rgba(120,170,255,.16);color:#fff}.su button.sel{background:rgba(120,180,255,.4)}
 .kb{background:rgba(2,6,18,.82);-webkit-backdrop-filter:blur(22px)}
 .wcv{border-radius:20px}
@@ -1824,7 +1824,7 @@ WT[4]=(root,ok,R)=>{
   
   const grid=wdiv('su',root),cells=P.giv.map((g,i)=>{const b=document.createElement('button');grid.append(b);b.onclick=()=>{sel=i;typed='';paint()};return b});
   const row=wdiv('wrow',root);const nb=wbtn('Notes',()=>{notes=!notes;nb.classList.toggle('sel',notes)},row);
-  function paint(){const bad=sudokuBad(st.v);cells.forEach((b,i)=>{const v=st.v[i],n=st.n[i];b.innerHTML=v?vortNumberColumn([...String(v)]):n&&n.length?`<small>${n.map(q=>vortNumberColumn([...String(q)])).join('')}</small>`:'';
+  function paint(){const bad=sudokuBad(st.v);cells.forEach((b,i)=>{const v=st.v[i],n=st.n[i];b.innerHTML=v?String(v):n&&n.length?`<small>${n.join(' ')}</small>`:'';
     b.className=[(i/16|0)%4===3?'bb':'',P.giv[i]?'fix':'',i===sel?'sel':'',bad.has(i)?'bad':''].join(' ')})}
   function put(n){if(done||sel<0||P.giv[sel])return;if(notes&&n){const a=st.n[sel]||(st.n[sel]=[]),k=a.indexOf(n);k<0?a.push(n):a.splice(k,1);a.sort((x,y)=>x-y);st.v[sel]=0}else{st.v[sel]=n;if(!n)delete st.n[sel]}
     sfx.tick();wset('sudoku',st);paint();if(st.v.every(Boolean)&&!sudokuBad(st.v).size){done=true;ok()}}
@@ -2429,7 +2429,7 @@ EP[4]=(root,ok)=>{const L=life();let round=0;
   const st=L.mk('e-cups',root),W=()=>st.clientWidth,slotX=s=>(s+.5)*W()/n,cw=Math.min(104,W()/(n+.6)*.92);
   st.style.setProperty('--cw',cw+'px');
   const info=L.mk('e-hint e-sym',root);info.innerHTML=vortNumberColumn([String(round+1)]);
-  const cups=[];for(let i=0;i<n;i++){const c=L.mk('e-cup',st);c.innerHTML=`<div class="cb"><span>${GL('abcdefg'[i])}</span></div>`;c.style.left=slotX(i)+'px';c.classList.add('up');cups.push({el:c,s:i,ball:null})}
+  const cups=[];for(let i=0;i<n;i++){const c=L.mk('e-cup',st);c.innerHTML=`<div class="cb"></div>`;c.style.left=slotX(i)+'px';c.classList.add('up');cups.push({el:c,s:i,ball:null})}
   const mkBall=(col,red)=>{const b=L.mk('e-ball'+(red?' red':''),st);b.style.setProperty('--c',col);return b};
   const home=cups.map(c=>c);let others=[];
   const ci=ri(n);
