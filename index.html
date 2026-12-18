@@ -1599,12 +1599,12 @@ WT[0]=(root,ok,R)=>{
   addEventListener('keydown',key);place();WT.auto=()=>{if(done)return;done=true;s=[...Array(15).keys()].map(i=>i+1).concat(0);place();sfx.tick();tiles[16].style.transition='opacity .8s';tiles[16].style.opacity=1;setTimeout(ok,900)};
   return()=>removeEventListener('keydown',key)};
 
-/* ---- 2: 3 : 5 : 8 polyrhythm ---- */
-const RH={n:[3,5,8],col:['#ff5a5a','#4ee27a','#4d9bff'],pitch:[1750,1150,720],beat:500,bars:10,
+/* ---- 2: 2 : 3 : 4 polyrhythm ---- */
+const RH={n:[2,3,4],col:['#ff5a5a','#4ee27a','#4d9bff'],pitch:[1750,1150,720],beat:500,bars:10,
   /* penalty: 1% per whole 50ms of error; a missed or stray tap costs 5% */
   window:240,step:50,miss:5};
 WT[1]=(root,ok)=>{
-  const MEAS=RH.beat*8;let keys=wget('keys',['1','2','3']),run=null,raf=0,ac=null,kb=null,capture=-1;
+  const MEAS=RH.beat*4;let keys=wget('keys',['1','2','3']),run=null,raf=0,ac=null,kb=null,capture=-1;
   const pt=(n,u,r=100)=>{const a=-Math.PI/2+u*2*Math.PI/n;return[120+r*Math.cos(a),120+r*Math.sin(a)]};
   const info=wdiv('wstat',root,'');
   const stage=wdiv('pr',root);
